@@ -33,7 +33,7 @@ esac
 [[ $EUID == 0 ]] || fail 'Run as root on Linux'
 state=/etc/tiznal-pod
 if podman pod exists tiznal; then fail 'Pod exists. Follow the upgrade guide to replace it.'; fi
-podman build -t localhost/tiznal:0.7.1 -f Containerfile .
+podman build -t localhost/tiznal:0.7.2 -f Containerfile .
 podman pull docker.io/library/caddy:2-alpine
 install -d -m 700 "$state"
 if [[ ! -f $state/password ]]; then
@@ -46,7 +46,7 @@ install -m 644 "deploy/podman/$file" "$state/Caddyfile"
 podman pod create --name tiznal "${publish[@]}"
 podman run -d --pod tiznal --name tiznal-app --restart unless-stopped \
  -e TIZNAL_PROXY=1 -e TIZNAL_PUBLIC_URL="$origin" -e TIZNAL_REGISTRATION="$registration" \
- -v tiznal-notes:/data -v "$state/password:/run/tiznal/password:ro,Z" localhost/tiznal:0.7.1
+ -v tiznal-notes:/data -v "$state/password:/run/tiznal/password:ro,Z" localhost/tiznal:0.7.2
 podman run -d --pod tiznal --name tiznal-edge --restart unless-stopped \
  -e TIZNAL_DOMAIN="$domain" -v "$state/Caddyfile:/etc/caddy/Caddyfile:ro,Z" \
  -v tiznal-tls:/data docker.io/library/caddy:2-alpine

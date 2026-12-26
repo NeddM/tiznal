@@ -300,17 +300,23 @@ test("trash survives reconnect, restore syncs a copy and purge requires confirma
   await a.waitForSelector('output:has-text("Synced")');
   await pair(a, b);
   await b.waitForSelector('nav:has-text("Recover me")');
+  await b.click("#openGraph");
+  await b.waitForSelector('#graphTitle:has-text("Recover me")');
   await b.context().setOffline(true);
   await a.click("#remove");
   await a.waitForSelector('output:has-text("Synced")');
   await b.context().setOffline(false);
   await b.waitForSelector("nav p");
+  await b.waitForSelector('#graphCount:has-text("No matching notes")');
   await b.waitForSelector('output:has-text("Synced")');
+  await a.click("#openGraph");
   await b.reload();
   await b.click("#trash");
   await b.click("#items summary");
   await b.click('#items button:has-text("Restore")');
   await a.waitForSelector('nav:has-text("Recover me")');
+  await a.waitForSelector('#graphTitle:has-text("Recover me")');
+  await a.click("#graphClose");
   await a.click("#trash");
   await a.click("#items summary");
   await a.click('#items button:has-text("Delete permanently")');
@@ -782,4 +788,39 @@ test("encrypted idle lock works offline and retains a failed save behind the pas
   await p.waitForSelector('#vaultError:has-text("Unable")');
   await unlock();
   assert.equal(await p.inputValue("#paper textarea"), "Unsaved work");
+});
+
+test("offline graph opens notes, filters by depth and follows keyboard navigation", async (t) => {
+  const { browser } = await launch(t);
+  const p = await browser.newPage();
+  p.setDefaultTimeout(7500);
+  await p.goto(origin);
+  await p.waitForSelector("output");
+  await p.context().setOffline(true);
+  for (const name of ["Unrelated", "Target", "Overview"]) {
+    if (name !== "Unrelated") await p.click("#add");
+    await p.fill("#title", name);
+  }
+  await p.fill("#paper textarea", "[[Target]] [[Missing]]");
+  await p.click("#openGraph");
+  assert.equal(await p.locator("#graphMap g").count(), 3);
+  assert.equal(await p.locator("#graphMap .edge").count(), 1);
+  assert.match(await p.innerText("#graphWarnings"), /Missing/);
+  const initial = await p.getAttribute("#graphMap", "viewBox");
+  await p.click("#graphIn");
+  assert.notEqual(await p.getAttribute("#graphMap", "viewBox"), initial);
+  await p.selectOption("#graphDepth", "1");
+  assert.equal(await p.locator("#graphMap g").count(), 2);
+  await p.click("#graphToggle");
+  assert(!(await p.isVisible("#graphMap")));
+  await p.fill("#graphSearch", "Tar");
+  await p.press("#graphSearch", "Enter");
+  assert.equal(await p.inputValue("#title"), "Target");
+  await p.fill("#title", "Renamed");
+  await p.click("#openGraph");
+  assert.equal(await p.locator("#graphList button").count(), 1);
+  await p.selectOption("#graphDepth", "0");
+  await p.press("#graphSearch", "ArrowDown");
+  await p.keyboard.press("Enter");
+  assert(!(await p.isVisible("#graph")));
 });

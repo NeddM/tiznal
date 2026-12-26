@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.2
+
+- Explore local wiki links in a searchable collection graph or a paginated list. Complete links while typing and distinguish duplicate titles by folder.
+- Run commands with Ctrl/Cmd + K. Direct note search moves to Ctrl/Cmd + Shift + F.
+- Scan pairing invitations with the camera, check the last confirmed sync and retry failed transfers.
+- Lock encrypted profiles after 15 minutes of inactivity by default. Change the timeout in the footer.
+
 ## v0.7.1
 
 - Deploy Caddy and Tiznal in a Podman pod with a custom HTTPS origin and persistent certificate state.

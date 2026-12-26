@@ -16,7 +16,7 @@
         ></button>
       </header>
       <button class="primary" id="add" data-icon="plus">New note</button>
-      <button id="openCommands" aria-haspopup="dialog">Commands <kbd>⌘ / Ctrl K</kbd></button>
+      <div class="graphActions"><button id="openGraph" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" fill="none"><path d="M4 5L12 8L4 12Z"/><g fill="currentColor"><circle cx="4" cy="5" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="4" cy="12" r="2"/></g></svg>Graph</button><button id="openCommands" aria-haspopup="dialog">Commands <kbd>⌘ / Ctrl K</kbd></button></div>
       <label class="search" data-icon="search"
         ><input
           id="search"
@@ -202,6 +202,33 @@
       <div id="devices"></div>
       <button id="rotate" hidden>Rotate key</button><button id="leave" hidden>Disconnect this profile</button>
       <p id="error" role="alert"></p>
+    </dialog>
+    <dialog id="graph" aria-labelledby="graphHeading">
+      <div class="graphBar"><h2 id="graphHeading">Note graph</h2><button id="graphToggle">List only</button><button id="graphClose" aria-label="Close graph" data-icon="close"></button></div>
+      <div class="graphFilters">
+        <input id="graphSearch" type="search" aria-label="Find a note in the graph" placeholder="Find a title…" />
+        <select id="graphDepth" aria-label="Graph depth"><option value="0">All notes</option><option value="1">Current · 1 hop</option><option value="2">Current · 2 hops</option><option value="3">Current · 3 hops</option></select>
+        <select id="graphFolder" aria-label="Graph folder"></select>
+        <select id="graphTag" aria-label="Graph tag"></select>
+      </div>
+      <div id="graphCount" role="status"></div>
+      <div class="graphGrid">
+        <div id="graphPane">
+          <svg id="graphMap" role="img" aria-label="Linked notes. Use the adjacent list for keyboard navigation."></svg>
+          <div class="graphZoom"><button id="graphOut" aria-label="Zoom out">−</button><button id="graphFit">Fit</button><button id="graphIn" aria-label="Zoom in">+</button></div>
+          <div class="graphLegend">○ Isolated　 ? Missing　 ≋ Ambiguous</div>
+        </div>
+        <div id="graphSide">
+          <div id="graphSelection">
+            <strong id="graphTitle"></strong>
+            <div id="graphDetails"></div><div id="graphWarnings"></div>
+            <button id="graphOpen" class="primary">Open note</button>
+            <div id="graphNeighbors" aria-label="Visible neighbors"></div>
+          </div>
+          <div id="graphList" aria-label="Matching notes"></div>
+          <div id="graphPages" class="graphBar"><button id="graphPrev">Previous</button><span id="graphPage"></span><button id="graphNext">Next</button></div>
+        </div>
+      </div>
     </dialog>
     <dialog id="commands" aria-labelledby="commandsTitle">
       <button id="closeCommands" aria-label="Close commands" data-icon="close"></button>

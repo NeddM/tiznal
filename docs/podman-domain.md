@@ -1,6 +1,6 @@
 # Podman with a custom HTTPS domain
 
-Use a dedicated Linux host on a trusted LAN or VPN, rootful Podman, Bash 5 and OpenSSL. Run from a reviewed checkout of v0.7.1. The installer builds locally and pulls the Caddy 2 Alpine image. It creates a new deployment, separate from the direct TLS volumes in [self-hosting](self-hosting.md). Keep the service private.
+Use a dedicated Linux host on a trusted LAN or VPN, rootful Podman, Bash 5 and OpenSSL. Run from a reviewed checkout of v0.7.2. The installer builds locally and pulls the Caddy 2 Alpine image. It creates a new deployment, separate from the direct TLS volumes in [self-hosting](self-hosting.md). Keep the service private.
 
 ## First start
 
@@ -44,5 +44,5 @@ Caddy manages renewal while running. Keep `tiznal-tls` across upgrades and check
 - Set `TIZNAL_REGISTRATION=closed` after creating your chains to block new chains. Existing members can still sync and owners can approve invitations. Open registration still requires gateway authentication.
 - Ten failed credential submissions from one client address within a minute temporarily throttle that address. Browser challenges without credentials do not count. Shared network addresses may share limits. The in-memory counters reset on restart.
 - For restart use `sudo podman pod restart tiznal`. Verify boot behavior separately. Systemd integration is tracked in [#86](https://github.com/NeddM/tiznal/issues/86).
-- For upgrades or configuration changes, stop the pod, back up `tiznal-notes` using the [volume backup procedure](self-hosting.md) with image `localhost/tiznal:0.7.1`, and protect the TLS volume, password and configuration separately. Remove the stopped pod with `sudo podman pod rm tiznal`, retain named volumes, then rerun the installer. To roll back, repeat from the previous reviewed checkout and matching backup. Do not run two servers on the same volume.
+- For upgrades or configuration changes, stop the pod, back up `tiznal-notes` using the [volume backup procedure](self-hosting.md) with image `localhost/tiznal:0.7.2`, and protect the TLS volume, password and configuration separately. Remove the stopped pod with `sudo podman pod rm tiznal`, retain named volumes, then rerun the installer. To roll back, repeat from the previous reviewed checkout and matching backup. Do not run two servers on the same volume.
 - If the pod is already present the installer stops before making changes. For a failed first start inspect both container logs and check DNS, port availability, permissions and the chosen certificate mode before recreating the pod.
