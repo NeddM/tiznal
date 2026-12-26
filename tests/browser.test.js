@@ -733,3 +733,53 @@ test("offline wiki completion supports Escape, keyboard selection and native und
   await p.reload();
   await p.waitForSelector('nav:has-text("東京 A")');
 });
+
+test("encrypted idle lock works offline and retains a failed save behind the passphrase", async (t) => {
+  const { browser } = await launch(t);
+  const p = await browser.newPage();
+  p.setDefaultTimeout(12000);
+  const password = "an offline test password";
+  await p.clock.install();
+  await p.goto(origin);
+  await p.waitForSelector("output");
+  assert(!(await p.isVisible("#autoLock")));
+  await p.fill("#title", "Test note");
+  await p.waitForSelector('output:has-text("Saved locally")');
+  await p.click("#vault");
+  await p.fill("#vaultPassword", password);
+  await p.fill("#vaultConfirm", password);
+  await p.click("#vaultSubmit");
+  async function unlock() {
+    await p.waitForSelector('#vaultTitle:has-text("Unlock Tiznal")');
+    await p.fill("#vaultPassword", password);
+    await p.click("#vaultSubmit");
+    await p.waitForSelector("#autoLock");
+  }
+  await unlock();
+  await p.context().setOffline(true);
+  await p.selectOption("#autoLock", "1");
+  await p.clock.fastForward(40000);
+  await p.fill("#paper textarea", "Offline draft");
+  await p.waitForSelector('output:has-text("Saved locally")');
+  await p.clock.fastForward(30000);
+  assert(await p.isVisible("#autoLock"));
+  await p.clock.fastForward(32000);
+  await unlock();
+  assert.equal(await p.inputValue("#paper textarea"), "Offline draft");
+  assert.equal(await p.inputValue("#autoLock"), "1");
+  await p.evaluate(() => {
+    globalThis.IDBObjectStore.prototype.put = () => {
+      throw Error("quota");
+    };
+  });
+  await p.fill("#paper textarea", "Unsaved work");
+  await p.waitForSelector('output:has-text("Save failed")');
+  await p.clock.fastForward(62000);
+  await p.waitForSelector('#vaultInfo:has-text("recover")');
+  assert(!(await p.isVisible("#paper textarea")));
+  await p.fill("#vaultPassword", "wrong password");
+  await p.click("#vaultSubmit");
+  await p.waitForSelector('#vaultError:has-text("Unable")');
+  await unlock();
+  assert.equal(await p.inputValue("#paper textarea"), "Unsaved work");
+});

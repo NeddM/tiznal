@@ -735,3 +735,9 @@ dialog {
   border-radius: 12px;
   box-shadow: 0 6px 24px #1917141a;
 }
+
+#autoLock { color: var(--dim); background: var(--bg); font-size: 12px; max-width: 115px; }
+body.shield > :not(#vaultDialog) { display:none !important; }
+@media (max-width: 550px) {
+  footer:has(#autoLock:not([hidden])) #stats { display:none; }
+}

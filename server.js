@@ -44,6 +44,7 @@ const files = {
   "/style.css": "public/style.css",
   "/complete.js": "public/complete.js",
   "/commands.js": "public/commands.js",
+  "/idle.js": "public/idle.js",
   "/app.js": "public/app.js",
   "/fflate.js": "node_modules/fflate/esm/browser.js",
   "/controller.js": "public/controller.js",

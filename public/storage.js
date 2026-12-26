@@ -146,6 +146,9 @@ export async function openStorage(ask) {
       else localStorage.removeItem("chain");
       chain = code;
     },
+    async verifyPassword(password) {
+      await unlock(password, await transact());
+    },
     get encrypted() {
       return !!session;
     },

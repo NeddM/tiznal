@@ -145,3 +145,9 @@ In an unpaired profile, open **Sync → Scan with camera** and allow camera acce
 Type `[[` in the Markdown editor to see up to eight local titles. Keep typing to filter. Use ↑ and ↓ then Enter, or click a suggestion. Escape dismisses the list without changing the text. Suggestions work offline and show the folder next to the title.
 
 Unique titles use `[[Title]]`. Duplicate titles use a path such as `[[/Projects/Title]]` when possible. Exact note titles take precedence over paths. If a target is still ambiguous, choose from the Links panel. Moving or renaming a target can break a path link. Existing links are not rewritten.
+
+### Automatic locking
+
+Encrypted profiles lock after 15 minutes without interaction by default. Choose 1, 5, 15, 30 or 60 minutes or disable automatic locking in the footer. This setting stays on the device. Background synchronization does not extend the deadline. A suspended tab checks the deadline when resumed.
+
+The app hides the workspace and waits for pending saves before reloading locked. If a save failed or a merge or organization form is open, it keeps the session in memory behind a passphrase prompt so you can recover your work. Do not reload or close that tab before recovering your draft. Unlock works offline.

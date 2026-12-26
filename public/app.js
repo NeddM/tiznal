@@ -1,3 +1,4 @@
+import { setupIdle } from "./idle.js";
 import { setupCompletion } from "./complete.js";
 import { setupCommands } from "./commands.js";
 import { showLinks } from "/links.js";
@@ -715,6 +716,33 @@ navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   const pairing = setupPairing({ state, storage, dialog, sync, resetSync });
+  if (storage.encrypted) {
+    const restart = setupIdle(async () => {
+      locking = true;
+      document.body.classList.add("shield");
+      const draft = $("#conflict").open || $("#organizer").open;
+      if (dialog.open) dialog.close();
+      while (state.pending || state.busy || pairing.busy) {
+        await new Promise((resolve) => setTimeout(resolve, 80));
+      }
+      if (state.failed || draft) {
+        // Keep the only copy of an unsaved draft until the owner returns.
+        const unlock = askVault(false, (password) =>
+          storage.verifyPassword(password),
+        );
+        $("#vaultInfo").textContent =
+          "Unsaved work is protected in this tab. Unlock to recover it. Do not reload.";
+        await unlock;
+        document.body.classList.remove("shield");
+        locking = false;
+        restart();
+        wake();
+        return;
+      }
+      document.body.replaceChildren();
+      location.reload();
+    });
+  }
   resetSync();
   render();
   wake = scheduleSync({
