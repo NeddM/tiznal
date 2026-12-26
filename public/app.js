@@ -1,3 +1,4 @@
+import { setupGraph } from "./graph.js";
 import { setupIdle } from "./idle.js";
 import { setupCompletion } from "./complete.js";
 import { setupCommands } from "./commands.js";
@@ -300,8 +301,23 @@ navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
     else render(false);
     body.focus();
   };
+  const refreshGraph = setupGraph({
+    notes: () => state.db.notes,
+    current,
+    options,
+    open(target) {
+      clearFilters();
+      $("#search").value = "";
+      active = target.id;
+      if (narrow()) focus(true);
+      render();
+      body.scrollTop = $("article").scrollTop = 0;
+      title.focus();
+    },
+  });
   const closeSuggestions = setupCompletion(body, () => state.db.notes);
   function render(reset = true) {
+    refreshGraph();
     if (reset) closeSuggestions();
     $("#live").setAttribute("aria-pressed", String(live && !preview));
     $("#paper").classList.toggle("split", live && !preview);

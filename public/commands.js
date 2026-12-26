@@ -72,6 +72,7 @@ export function setupCommands(showSidebar) {
     const actions = [
       ["Search notes", "search", "Ctrl / ⌘ Shift F"],
       ["New note", "add"],
+      ["Open note graph", "openGraph"],
       ["Sync devices", "sync"],
       ["Toggle theme", "theme"],
       ["Toggle sidebar", "panel"],

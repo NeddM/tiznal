@@ -151,3 +151,11 @@ Unique titles use `[[Title]]`. Duplicate titles use a path such as `[[/Projects/
 Encrypted profiles lock after 15 minutes without interaction by default. Choose 1, 5, 15, 30 or 60 minutes or disable automatic locking in the footer. This setting stays on the device. Background synchronization does not extend the deadline. A suspended tab checks the deadline when resumed.
 
 The app hides the workspace and waits for pending saves before reloading locked. If a save failed or a merge or organization form is open, it keeps the session in memory behind a passphrase prompt so you can recover your work. Do not reload or close that tab before recovering your draft. Unlock works offline.
+
+### Note graph
+
+Choose **Graph** or run **Open note graph** from Commands. The map uses wiki links from the local collection. Each line represents a resolved connection in either direction. A ring marks an isolated note. A question mark flags missing targets and ≋ flags ambiguous ones. Select the source to inspect their names. Tiznal never picks a destination for an ambiguous link.
+
+Select a node to highlight its neighbors. Double-click or choose **Open note** to navigate. **Current** shows notes up to one, two or three links from the note open in the editor. Title, folder and tag filters narrow this neighborhood after traversal. Drag the background to pan, use the wheel or zoom buttons and select **Fit** to reset the view. Layout is static with no animation.
+
+Choose **List only** for keyboard navigation. Use ↑ and ↓ to select, Enter to open and Escape to close. The list shows 40 results per page. The detail pane previews at most 40 visible neighbors. Above 150 matching notes the app skips drawing and keeps the paginated list. Filter or reduce depth to restore the map. Dense links and long titles can overlap. Use the list for full names. Run `node --test tests/graph.test.js` to check indexing with 10,000 synthetic notes.

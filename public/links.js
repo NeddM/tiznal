@@ -44,7 +44,7 @@ export function references(text) {
 
 // Keep unchanged documents out of the parser while typing in live preview.
 const linkCache = new WeakMap();
-function linksFor(note) {
+export function linksFor(note) {
   const cached = linkCache.get(note);
   if (cached?.text === note.text) return cached.links;
   const links = references(note.text);
@@ -52,7 +52,7 @@ function linksFor(note) {
   return links;
 }
 
-function linkIndex(notes) {
+export function linkIndex(notes) {
   const titles = new Map(),
     paths = new Map();
   function add(index, name, note) {

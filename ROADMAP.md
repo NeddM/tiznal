@@ -1,10 +1,10 @@
 # Tiznal roadmap
 
-The [web alpha](https://github.com/NeddM/tiznal/releases/tag/v0.7.1) supports offline Markdown editing and encrypted sync between browser profiles. New chains support approved invitations and device revocation. Local encryption is opt-in. See [security limitations](SECURITY.md).
+The [web alpha](https://github.com/NeddM/tiznal/releases/tag/v0.7.2) supports offline Markdown editing and encrypted sync between browser profiles. New chains support approved invitations and device revocation. Local encryption is opt-in. See [security limitations](SECURITY.md).
 
 ## Start here
 
-The active milestone is **v0.7.2**. Physical-device testing of private sync remains open. The [interactive idea map](#planned-exploration--interactive-idea-map) is part of this milestone built on the wiki links introduced in 0.5.0.
+The next planned milestone is **v0.8.0**. Physical-device testing of private sync remains open. The [interactive idea map](#interactive-idea-map) is available in v0.7.2, built on the wiki links introduced in 0.5.0.
 
 - [First contributions](https://github.com/NeddM/tiznal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are small, independently testable changes.
 - [Help wanted](https://github.com/NeddM/tiznal/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) highlights work that benefits from community input.
@@ -110,11 +110,9 @@ Move unfinished work to a later milestone explicitly. Keep compatibility and rec
 
 See the [contribution guide](CONTRIBUTING.md) for local setup and test commands.
 
-## Planned exploration — interactive idea map
+## Interactive idea map
 
-[Track the note graph in #47](https://github.com/NeddM/tiznal/issues/47). This depends on [wiki links and backlinks](https://github.com/NeddM/tiznal/issues/16). No release date is assigned yet.
-
-Each node represents a note. A line connects two notes when one links to the other. A global view will show the whole collection, while a local view will show the neighborhood of a selected idea. Selecting a node will open the note. Search, folder and tag filters, zoom, keyboard navigation and a list alternative will support exploration offline.
+[The note graph](https://github.com/NeddM/tiznal/issues/47) uses local wiki links and backlinks. Explore the collection or the current note's neighborhood. See the [graph guide](README.md#note-graph) for keyboard controls, limits and the list view.
 
 For example, the shared field observation below connects two projects in different folders.
 
