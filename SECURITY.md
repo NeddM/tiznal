@@ -16,3 +16,5 @@ Only the latest alpha receives fixes. This prototype has not been independently 
 See the [threat model and upgrade design](docs/threat-model.md) for proposed changes and recovery limits.
 
 Private mode adds HTTPS and a shared gateway password. Use only a trusted private network. The gateway protects network access, while offline data and cached browser login sessions require separate protection. See [deployment and recovery](docs/self-hosting.md).
+
+The automatic lock depends on browser scheduling. A suspended browser can delay locking until resume. When unsaved work prevents reloading, the passphrase screen is a visual privacy safeguard only. The session key and draft remain in memory. Use the operating system screen lock when leaving a device.

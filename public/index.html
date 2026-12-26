@@ -156,6 +156,14 @@
         <div></div>
       </details>
       <footer>
+        <select id="autoLock" aria-label="Auto-lock after inactivity" title="Auto-lock after inactivity" hidden>
+          <option value="0">Auto-lock off</option>
+          <option value="1">Lock in 1 min</option>
+          <option value="5">Lock in 5 min</option>
+          <option value="15" selected>Lock in 15 min</option>
+          <option value="30">Lock in 30 min</option>
+          <option value="60">Lock in 1 hour</option>
+        </select>
         <button id="vault" title="Local encryption">Encrypt</button
         ><button id="live" aria-pressed="false" title="Toggle live preview">
           Live preview</button
