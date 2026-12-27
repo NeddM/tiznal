@@ -10,7 +10,7 @@ Write Markdown offline and sync changes between browser profiles without creatin
 
 ## Desktop preview
 
-Try the [local desktop build](docs/desktop.md) with a separate profile. The 0.8.0 development preview supports offline editing and export. Use the web app for managed sync.
+Try the [desktop preview](docs/desktop.md) with a separate profile. Open **Sync** to connect to a trusted self-hosted HTTPS server, then create or join a managed chain. You can edit and export locally without connecting.
 
 ## Podman and a custom domain
 

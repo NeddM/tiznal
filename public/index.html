@@ -173,6 +173,16 @@
     <dialog>
       <button id="close" title="Close" data-icon="close"></button>
       <h2>Sync</h2>
+      <div id="desktopServer" hidden>
+        <strong id="serverLabel">Self-hosted server</strong>
+        <form id="serverForm" autocomplete="off">
+          <label>Server URL<input type="url" required id="serverURL" placeholder="https://notes.example.org" spellcheck="false" /></label>
+          <label>Gateway password<input type="password" id="serverPassword" required autocomplete="off" /></label>
+          <p>Use your server’s tiznal login. The password stays in memory until you quit. Only connect to a server you trust.</p>
+          <button type="submit" class="primary" id="serverConnect">Connect</button>
+        </form>
+        <button id="serverChange" hidden>Change server</button>
+      </div>
       <div id="syncDetails" hidden>
         <div aria-live="polite">
           <strong id="syncMessage"></strong>

@@ -46,6 +46,26 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
     ticket,
     request,
     listed = "";
+  const desktop = location.protocol === "tiznal:";
+  let endpoint = "";
+  async function gateway(action, fields = {}) {
+    const res = await fetch("/gateway", {
+      method: "POST",
+      headers: { "X-Ink": "1", "Content-Type": "application/json" },
+      body: JSON.stringify({ action, ...fields }),
+    });
+    if (!res.ok)
+      throw Error(
+        {
+          400: "Enter a valid HTTPS origin without a path, username or query.",
+          401: "Gateway password rejected.",
+          422: "Use the 64-character gateway password from your server.",
+          429: "Too many attempts. Wait a minute.",
+        }[res.status] ||
+          "Connection failed. Check the URL, network and certificate trust.",
+      );
+    return (await res.json()).origin || "";
+  }
   const code = $("code");
   const visible = (id, show) => ($(id).hidden = !show);
   function resetTicket() {
@@ -143,9 +163,29 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
         ? "Legacy chain. Back up and sync all profiles before disconnecting. Old shared codes still work on the legacy server."
         : "Create a chain or enter a two-minute invitation. Joining shares all your local notes.";
     code.readOnly = !!account;
-    for (const id of ["create", "join", "scan", "code"]) visible(id, !account);
+    const ready =
+      !desktop || Boolean(endpoint && (!profile || profile.relay === endpoint));
+    if (desktop) {
+      visible("desktopServer", true);
+      visible("serverForm", !ready);
+      visible("serverChange", ready && !account);
+      $("serverURL").readOnly = !!account;
+      $("serverURL").value = profile?.relay || endpoint;
+      $("serverLabel").textContent = ready
+        ? "Connected · " + endpoint
+        : "Self-hosted server";
+      if (!ready)
+        $("info").textContent = account
+          ? "Sign in to resume this chain. Disconnect before switching servers."
+          : "Connect before creating or joining a chain.";
+    }
+    for (const id of ["create", "join", "scan", "code"])
+      visible(id, !account && ready);
     visible("syncDetails", !!account);
-    visible("camera", !account && !!navigator.mediaDevices?.getUserMedia);
+    visible(
+      "camera",
+      !desktop && !account && !!navigator.mediaDevices?.getUserMedia,
+    );
     visible("leave", !!account);
     visible("invite", false);
     visible("rotate", false);
@@ -158,7 +198,11 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
     try {
       await fn();
     } catch (error) {
-      $("error").textContent = error.message;
+      if (desktop && error.status === 401) {
+        endpoint = "";
+        show();
+        $("error").textContent = "Sign in again to continue.";
+      } else $("error").textContent = error.message;
     } finally {
       busy = false;
     }
@@ -167,9 +211,41 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
     $(id).onclick = () => run(fn);
   }
   $("sync").onclick = () => {
-    show();
-    run(refresh);
+    if (!desktop) {
+      show();
+      run(refresh);
+      return;
+    }
+    run(async () => {
+      endpoint = await gateway("status");
+      show();
+      await refresh();
+    });
   };
+  $("serverForm").onsubmit = (e) => {
+    e.preventDefault();
+    run(async () => {
+      const origin = $("serverURL").value.trim();
+      if (profile && origin !== profile.relay)
+        throw Error("Disconnect before changing server.");
+      const password = $("serverPassword").value.trim();
+      $("serverPassword").value = "";
+      $("serverConnect").disabled = true;
+      try {
+        endpoint = await gateway("connect", { origin, password });
+      } finally {
+        $("serverConnect").disabled = false;
+      }
+      show();
+      if (profile) await sync();
+      await refresh();
+    });
+  };
+  bind("serverChange", async () => {
+    if (storage.chain || guest) return;
+    endpoint = await gateway("forget");
+    show();
+  });
   $("close").onclick = () => {
     if (!busy) dialog.close();
   };
@@ -177,13 +253,14 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
     if (busy) e.preventDefault();
   };
   dialog.onclose = () => {
+    $("serverPassword").value = "";
     stopCamera();
     guest = null;
     resetTicket();
   };
   bind("create", async () => {
     if (state.pending || state.failed) throw Error("Finish saving first.");
-    const owner = await create(state.db);
+    const owner = await create(state.db, endpoint);
     await storage.setChain(JSON.stringify(owner));
     resetSync();
     show();
@@ -222,7 +299,8 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
       if (file) code.value = await scan(file);
     });
   bind("join", async () => {
-    guest = await claim(code.value.trim());
+    guest = await claim(code.value.trim(), endpoint);
+    visible("serverChange", false);
     $("verify").textContent =
       "Compare on the owner screen: " + (await fingerprint(guest.member));
     for (const id of ["code", "create", "join", "scan", "camera"])
@@ -255,6 +333,7 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
     )
       return;
     await storage.setChain(null);
+    if (desktop) endpoint = await gateway("forget");
     resetSync();
     show();
   });
@@ -287,7 +366,7 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
       }
       return;
     }
-    if (!profile) return;
+    if (!profile || (desktop && profile.relay !== endpoint)) return;
     const group = await call(profile, "list");
     const owner = group.owner === profile.member.id;
     visible("invite", owner && !ticket);
@@ -328,7 +407,8 @@ export function setupPairing({ state, storage, dialog, sync, resetSync }) {
     listed = group.rev;
   }
   setInterval(() => {
-    if (dialog.open && !busy && (guest || profile)) run(refresh);
+    if (dialog.open && !busy && (guest || profile) && (!desktop || endpoint))
+      run(refresh);
   }, 1200);
   return {
     get busy() {
