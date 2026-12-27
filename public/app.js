@@ -76,7 +76,8 @@ function askVault(setup, submit) {
   });
 }
 
-navigator.serviceWorker.register("/sw.js");
+const desktop = location.protocol === "tiznal:";
+if (!desktop) navigator.serviceWorker.register("/sw.js");
 navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
   if (!lock) {
     document.body.textContent =
@@ -139,7 +140,13 @@ navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
   function resetSync() {
     confirmed = undefined;
     unconfirmed = false;
-    report(storage.chain ? "Connecting…" : "Only in this browser");
+    report(
+      storage.chain
+        ? "Connecting…"
+        : desktop
+          ? "Local only · Sync unavailable"
+          : "Only in this browser",
+    );
   }
   const state = createController({
     initial: storage.initial,
@@ -758,6 +765,12 @@ navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
       document.body.replaceChildren();
       location.reload();
     });
+  }
+  if (desktop) {
+    $("#sync").disabled = true;
+    $("#sync").title = "Relay connection is not available in this preview";
+    $("#sync span").firstChild.textContent = "Desktop preview";
+    document.title = "Tiznal · Desktop preview";
   }
   resetSync();
   render();

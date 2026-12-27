@@ -1,7 +1,7 @@
 import js from "@eslint/js";
 import globals from "globals";
 export default [
-  { ignores: ["public/model.js"] },
+  { ignores: ["public/model.js", "desktop/stage/**", "desktop/out/**"] },
   js.configs.recommended,
   {
     files: ["public/*.js"],
@@ -15,6 +15,9 @@ export default [
   {
     files: [
       "server.js",
+      "assets.js",
+      "desktop/*.js",
+      "desktop/*.cjs",
       "gateway.js",
       "relay.js",
       "tests/**/*.js",
