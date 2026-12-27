@@ -4,7 +4,7 @@ The [web alpha](https://github.com/NeddM/tiznal/releases/tag/v0.7.2) supports of
 
 ## Start here
 
-The next planned milestone is **v0.8.0**. Physical-device testing of private sync remains open. The [interactive idea map](#interactive-idea-map) is available in v0.7.2, built on the wiki links introduced in 0.5.0.
+The active milestone is **v0.8.0**. Physical-device testing of private sync remains open. The [interactive idea map](#interactive-idea-map) is available in v0.7.2, built on the wiki links introduced in 0.5.0.
 
 - [First contributions](https://github.com/NeddM/tiznal/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are small, independently testable changes.
 - [Help wanted](https://github.com/NeddM/tiznal/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) highlights work that benefits from community input.
@@ -83,10 +83,14 @@ The [deployment guide](docs/podman-domain.md) covers canonical origins, Caddy, a
 
 ### [v0.8.0 · Desktop preview](https://github.com/NeddM/tiznal/milestone/6)
 
-Validate a shared core and reproducible builds on Linux, macOS and Windows.
+Validate a [shared desktop editor](docs/desktop.md) and reproducible builds on Linux, macOS and Windows.
 
 - [#25 Evaluate a desktop shell with a shared core](https://github.com/NeddM/tiznal/issues/25)
 - [#26 Build desktop previews for Linux, macOS and Windows](https://github.com/NeddM/tiznal/issues/26)
+- [#105 Connect the desktop profile to a trusted relay](https://github.com/NeddM/tiznal/issues/105)
+- [#106 Protect upgrades and profile migration](https://github.com/NeddM/tiznal/issues/106)
+- [#107 Verify isolation and permission boundaries](https://github.com/NeddM/tiznal/issues/107)
+- [#108 Polish menus, shortcuts and window lifecycle](https://github.com/NeddM/tiznal/issues/108)
 
 ### [v0.9.0 · Mobile and stabilization](https://github.com/NeddM/tiznal/milestone/7)
 

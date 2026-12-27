@@ -44,3 +44,28 @@ jobs:
       - run: bash deploy/podman/test-ci.sh
       - if: failure()
         run: sudo podman logs tiznal-app && sudo podman logs tiznal-edge
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts
+        working-directory: desktop
+      - run: node node_modules/electron/install.js
+        working-directory: desktop
+      - run: npm run package
+        working-directory: desktop
+      - if: runner.os == 'macOS'
+        working-directory: desktop
+        run: |
+          export TIZNAL_BINARY="$(find "$PWD/out" -path '*/Tiznal.app/Contents/MacOS/Tiznal' -print -quit)"
+          test -x "$TIZNAL_BINARY"
+          node smoke.js

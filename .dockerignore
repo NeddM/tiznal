@@ -10,3 +10,4 @@
 !public/**
 public/model.js
 !gateway.js
+!assets.js

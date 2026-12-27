@@ -8,6 +8,10 @@ Write Markdown offline and sync changes between browser profiles without creatin
 
 ![Light editor with a sample travel note](docs/editor.png)
 
+## Desktop preview
+
+Try the [local desktop build](docs/desktop.md) with a separate profile. The 0.8.0 development preview supports offline editing and export. Use the web app for managed sync.
+
 ## Podman and a custom domain
 
 Follow the [private HTTPS quickstart](docs/podman-domain.md) to deploy Tiznal and Caddy in one pod. Start with internal certificates or configure Let’s Encrypt with HTTP-01 validation.
