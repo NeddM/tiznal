@@ -2,14 +2,15 @@
  "name": "tiznal-desktop",
  "productName": "Tiznal",
  "private": true,
- "version": "0.8.0-alpha.1",
+ "version": "0.8.0-alpha.2",
  "type": "module",
  "main": "main.cjs",
  "scripts": {
   "start": "npm run prepare-web && electron stage/main.cjs",
   "package": "npm run prepare-web && node package.js",
   "prepare-web": "npm --prefix .. run build && node stage.js",
-  "test": "npm run prepare-web && node smoke.js"
+  "test": "npm run prepare-web && node smoke.js",
+  "test:sync": "npm run prepare-web && node sync-test.js"
  },
  "devDependencies": {
   "@electron/packager": "20.3.1",

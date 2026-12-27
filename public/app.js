@@ -144,7 +144,7 @@ navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
       storage.chain
         ? "Connecting…"
         : desktop
-          ? "Local only · Sync unavailable"
+          ? "Local only · Connect server"
           : "Only in this browser",
     );
   }
@@ -767,9 +767,7 @@ navigator.locks.request("inkchain", { ifAvailable: true }, async (lock) => {
     });
   }
   if (desktop) {
-    $("#sync").disabled = true;
-    $("#sync").title = "Relay connection is not available in this preview";
-    $("#sync span").firstChild.textContent = "Desktop preview";
+    $("#sync").title = "Connect to your private HTTPS server";
     document.title = "Tiznal · Desktop preview";
   }
   resetSync();

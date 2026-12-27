@@ -790,3 +790,9 @@ body.shield > :not(#vaultDialog) { display:none !important; }
   #graphMap text { font-size: 19px; }
   #graphMap .chosen text { font-size: 22px; }
 }
+
+#desktopServer {background:var(--soft);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere;}
+#serverForm label {display:block;margin-top:12px;font-size:13px;}
+#serverForm input {display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--fg);}
+#serverForm p {font-size:13px;line-height:1.45;color:var(--dim);}
+#serverChange {margin-top:8px;}

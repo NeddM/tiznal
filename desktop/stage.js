@@ -9,6 +9,7 @@ fs.writeFileSync(
   "stage/package.json",
   JSON.stringify({ name, productName, version, main, type }),
 );
+fs.copyFileSync("relay.cjs", "stage/relay.cjs");
 fs.copyFileSync(main, "stage/" + main);
 fs.copyFileSync("../assets.js", "stage/assets.js");
 fs.copyFileSync("../LICENSE", "stage/LICENSE");

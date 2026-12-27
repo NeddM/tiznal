@@ -73,9 +73,11 @@ else {
           !details.url.startsWith("blob:" + home),
       }),
     );
+    const relay=require("./relay.cjs").createRelay(session.fromPartition("tiznal-relay"));
     protocol.handle("tiznal", async (request) => {
       const url = new URL(request.url);
       const path = url.pathname;
+      if(request.method==="POST" && url.host==="workspace" && ["/gateway","/devices"].includes(path))return relay(request,path);
       if (
         request.method !== "GET" ||
         url.host !== "workspace" ||
@@ -94,7 +96,7 @@ else {
         headers: {
           "Content-Type": mime(path),
           "Content-Security-Policy":
-            "default-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
+            "default-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
         },
       });
     });

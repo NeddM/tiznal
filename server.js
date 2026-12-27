@@ -29,12 +29,16 @@ function watch(group, res, end) {
     if (!listeners.size) watchers.delete(group);
   });
 }
+const secrets = process.env.TIZNAL_SECRETS_DIR || "/run/tiznal";
 const remote = process.env.TIZNAL_PRIVATE === "1";
 const port = Number(process.env.PORT || 4173);
 const access = remote
-  ? gateway(fs.readFileSync("/run/tiznal/password", "utf8").trim(), process.env)
+  ? gateway(fs.readFileSync(secrets + "/password", "utf8").trim(), process.env)
   : null;
-const host = remote && !access.proxy ? "0.0.0.0" : "127.0.0.1";
+const host =
+  remote && !access.proxy && process.env.TIZNAL_LOOPBACK !== "1"
+    ? "0.0.0.0"
+    : "127.0.0.1";
 function privateServer() {
   const handler = (req, res) => {
     const code = access.check(req);
@@ -55,8 +59,8 @@ function privateServer() {
   if (access.proxy) return http.createServer(handler);
   return https.createServer(
     {
-      key: fs.readFileSync("/run/tiznal/key.pem"),
-      cert: fs.readFileSync("/run/tiznal/cert.pem"),
+      key: fs.readFileSync(secrets + "/key.pem"),
+      cert: fs.readFileSync(secrets + "/cert.pem"),
     },
     handler,
   );
@@ -144,6 +148,8 @@ server.listen(port, host, () =>
 
 process.on("SIGTERM", () => {
   server.close();
+  // Persistent notification clients can reuse a connection during shutdown.
+  setTimeout(() => server.closeAllConnections(), 2500).unref();
   for (const listeners of watchers.values())
     for (const finish of listeners) finish();
 });

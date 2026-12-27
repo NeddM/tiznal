@@ -131,7 +131,10 @@ export function createController({
       if (joining) invalid();
       else if (!failed && !pending) {
         const problem = {
-          401: ["Login required", "Reload and sign in to the private server."],
+          401: [
+            "Login required",
+            "Sign in to your private server to resume sync.",
+          ],
           403: [
             "Access denied · Local only",
             "Check device approval with the owner before reconnecting.",

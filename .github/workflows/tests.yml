@@ -69,3 +69,4 @@ jobs:
           export TIZNAL_BINARY="$(find "$PWD/out" -path '*/Tiznal.app/Contents/MacOS/Tiznal' -print -quit)"
           test -x "$TIZNAL_BINARY"
           node smoke.js
+          BROWSER_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node sync-test.js

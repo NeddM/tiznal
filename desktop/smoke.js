@@ -32,7 +32,7 @@ async function launch() {
 try {
   let { app, p } = await launch();
   try {
-    assert(await p.isDisabled("#sync"));
+    assert(await p.isEnabled("#sync"));
     assert(
       await p.evaluate(
         () =>
